@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#138 Video Downloader Demo — Intermediate</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header><svg width="48" height="48" viewBox="0 0 48 48" aria-label="logo"><rect x="4" y="8" width="40" height="28" rx="5" fill="none" stroke="#2fbf71" stroke-width="3"/><path d="M24 14v13M17 21l7 7 7-7" stroke="#e6edf3" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="42" x2="36" y2="42" stroke="#2fbf71" stroke-width="3" stroke-linecap="round"/></svg>
+<div><h1><span>#138</span> Video Downloader Demo</h1><div class="sub">Intermediate &middot; interface simulation</div></div>
+<span class="badge">DEMO — DOES NOT DOWNLOAD FROM SITES</span></header>
+<main>
+<div class="warn"><b>Honest limit, up front:</b> this page <b>cannot and does not download videos from YouTube or any website</b>. A browser page like this has no way to fetch another site's video (cross-origin rules + platform terms), and this demo makes <b>zero network requests</b>. What you get instead: (1) a simulated "analyse + download" flow so you can see how such a tool's UI works, and (2) one real function — re-saving a video file <b>you already have on your device</b> under a new name.</div>
+
+<section class="card"><h2>1. Simulated analysis</h2>
+<div class="urlRow"><input id="url" type="url" placeholder="Paste any video page URL, e.g. https://example.com/watch?v=demo">
+<button id="analyseBtn">Analyse (simulated)</button></div>
+<div class="msg" id="urlMsg"></div>
+<div id="result" class="hidden">
+<div class="thumb"><div class="play"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-1px" ><path d="M6 4l14 8-14 8z"/></svg></div><div id="thumbTitle"></div><div class="sub">Simulated preview — no real thumbnail was fetched</div></div>
+<div class="kv"><div><span>Site (from URL)</span><b id="kvSite">—</b></div>
+<div><span>Simulated duration</span><b id="kvDur">—</b></div>
+<div><span>Simulated size</span><b id="kvSize">—</b></div>
+<div><span>Formats (simulated)</span><b>MP4 / WebM</b></div></div>
+<label>Quality (simulated choice)</label>
+<select id="quality"><option>360p</option><option selected>720p HD</option><option>1080p Full HD</option><option>Audio only (MP3)</option></select>
+<div class="bar"><i id="dlBar"></i></div><div class="sub" id="dlTxt">Ready.</div>
+<button id="dlBtn">Start simulated download</button> <button class="ghost hidden" id="cancelBtn">Cancel</button>
+<div class="msg" id="dlMsg"></div></div></section>
+
+<section class="card"><h2>2. Real function: re-save your own local file</h2>
+<p class="sub" style="line-height:1.6">Pick a video (or any file) already on this device and save a copy under a name you choose. The file is read and written locally by your browser — it is never uploaded.</p>
+<input type="file" id="localFile" accept="video/*,.mkv,.webm,.mp4,.mov">
+<label>Save copy as</label><input type="text" id="saveName" placeholder="my-video-copy.mp4">
+<div class="msg" id="localMsg"></div>
+<button id="saveBtn" disabled>Save copy to device</button></section>
+
+<section class="card"><h2>History (this browser only)</h2><div id="histWrap"></div>
+<button class="ghost" id="clearHist" style="margin-top:12px">Clear history</button></section>
+</main><footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script></body></html>
